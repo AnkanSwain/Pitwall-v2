@@ -1,0 +1,502 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --f1-red: #e10600;
+  --f1-white: #ffffff;
+  --bg: #080808;
+  --surface: #111111;
+  --surface2: #1a1a1a;
+  --border: #2a2a2a;
+  --text: #e8e8e8;
+  --text-dim: #666;
+  --green: #00d2be;
+  --yellow: #ffd700;
+  --font-main: 'Titillium Web', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-main);
+}
+
+/* Layout */
+#app {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  grid-template-rows: 48px 1fr 180px;
+  grid-template-areas: "header header" "map timing" "map rc";
+  height: 100vh;
+  gap: 1px;
+  background: var(--border);
+}
+
+#header {
+  grid-area: header;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-bar {
+  width: 4px;
+  height: 24px;
+  background: var(--f1-red);
+  border-radius: 2px;
+}
+
+.logo-text {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--f1-white);
+}
+
+.logo-text span {
+  color: var(--f1-red);
+}
+
+#session-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: 4px;
+}
+
+.session-badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 2px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+}
+
+.session-badge.live {
+  background: rgba(225, 6, 0, 0.15);
+  border-color: var(--f1-red);
+  color: var(--f1-red);
+}
+
+#session-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+#lap-counter {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+/* View toggle */
+.view-toggle {
+  display: flex;
+  gap: 1px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.view-btn {
+  background: var(--surface2);
+  color: var(--text-dim);
+  border: none;
+  padding: 5px 14px;
+  font-family: var(--font-main);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.view-btn:hover {
+  background: #222;
+  color: var(--text);
+}
+
+.view-btn.active {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Track status & connection indicators */
+#track-status-badge {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 14px;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.status-green {
+  background: rgba(0, 210, 190, 0.15);
+  color: var(--green);
+  border: 1px solid var(--green);
+}
+
+.status-yellow {
+  background: rgba(255, 215, 0, 0.15);
+  color: var(--yellow);
+  border: 1px solid var(--yellow);
+}
+
+.status-red {
+  background: rgba(225, 6, 0, 0.2);
+  color: var(--f1-red);
+  border: 1px solid var(--f1-red);
+}
+
+.status-sc {
+  background: rgba(255, 215, 0, 0.2);
+  color: var(--yellow);
+  border: 1px solid var(--yellow);
+}
+
+.status-vsc {
+  background: rgba(255, 215, 0, 0.1);
+  color: var(--yellow);
+  border: 1px solid var(--yellow);
+}
+
+#status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #444;
+  transition: background 0.3s;
+  flex-shrink: 0;
+}
+
+#status-dot.connecting {
+  background: var(--yellow);
+  animation: pulse 1s infinite;
+}
+
+#status-dot.connected {
+  background: var(--green);
+}
+
+#status-dot.error {
+  background: var(--f1-red);
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+}
+
+#status-text {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+#connect-btn {
+  background: var(--f1-red);
+  color: white;
+  border: none;
+  padding: 6px 18px;
+  font-family: var(--font-main);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.2s;
+  margin-left: auto;
+}
+
+#connect-btn:hover {
+  background: #c00400;
+}
+
+#connect-btn:disabled {
+  background: #3a3a3a;
+  color: #666;
+  cursor: not-allowed;
+}
+
+#connect-btn.connected {
+  background: #1a3a1a;
+  color: var(--green);
+  border: 1px solid var(--green);
+}
+
+/* Map area */
+#map-area {
+  grid-area: map;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+#track-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Timing tower */
+#timing-tower {
+  grid-area: timing;
+  background: var(--surface);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+#timing-tower::-webkit-scrollbar {
+  display: none;
+}
+
+.panel-header {
+  padding: 8px 12px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.panel-header::before {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 10px;
+  background: var(--f1-red);
+  border-radius: 1px;
+}
+
+.timing-row {
+  display: grid;
+  grid-template-columns: 20px 32px 1fr auto auto auto;
+  gap: 4px;
+  align-items: center;
+  padding: 5px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  font-size: 11px;
+  transition: background 0.15s;
+}
+
+.timing-row:hover {
+  background: var(--surface2);
+}
+
+.t-pos {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  text-align: right;
+}
+
+.t-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-align: center;
+  padding: 1px 4px;
+  border-radius: 2px;
+  font-weight: 700;
+}
+
+.t-name {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.t-laptime {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--green);
+  text-align: right;
+  min-width: 55px;
+}
+
+.t-laptime.dim {
+  color: #666;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.t-laptime.out {
+  color: var(--yellow);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.t-laptime.none {
+  color: #444;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.t-gap {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  text-align: right;
+  min-width: 45px;
+}
+
+.t-tyre {
+  font-size: 9px;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tyre-S {
+  background: rgba(225, 6, 0, 0.25);
+  color: #ff4444;
+  border: 1px solid #ff4444;
+}
+
+.tyre-M {
+  background: rgba(255, 215, 0, 0.2);
+  color: #ffd700;
+  border: 1px solid #ffd700;
+}
+
+.tyre-H {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ccc;
+  border: 1px solid #666;
+}
+
+.tyre-I {
+  background: rgba(0, 100, 255, 0.2);
+  color: #4488ff;
+  border: 1px solid #4488ff;
+}
+
+.tyre-W {
+  background: rgba(0, 200, 255, 0.2);
+  color: #00c8ff;
+  border: 1px solid #00c8ff;
+}
+
+.tyre-- {
+  background: rgba(100, 100, 100, 0.2);
+  color: #888;
+  border: 1px solid #555;
+}
+
+/* Race control */
+#race-control {
+  grid-area: rc;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#rc-messages {
+  overflow-y: auto;
+  flex: 1;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.rc-msg {
+  padding: 5px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  font-size: 10px;
+  line-height: 1.4;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  animation: rcSlideIn 0.3s ease;
+}
+
+@keyframes rcSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.rc-time {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  padding-top: 1px;
+}
+
+.rc-text {
+  color: var(--text);
+}
+
+.rc-flag-YELLOW .rc-text {
+  color: var(--yellow);
+}
+
+.rc-flag-RED .rc-text {
+  color: var(--f1-red);
+}
+
+.rc-flag-GREEN .rc-text {
+  color: var(--green);
+}
+
+.rc-flag-SC .rc-text {
+  color: var(--yellow);
+}
+
+.rc-flag-VSC .rc-text {
+  color: var(--yellow);
+}
